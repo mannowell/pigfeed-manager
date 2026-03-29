@@ -1,0 +1,27 @@
+{
+  "name": "pigfeed-manager",
+  "version": "2.0.0",
+  "description": "API para gestão inteligente de ração para suínos — 7 silos, previsão de consumo e alertas",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node scripts/seed.js",
+    "seed:force": "node scripts/seed.js --force"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "node-cron": "^3.0.2",
+    "sql.js": "^1.10.0",
+    "uuid": "^9.0.0",
+    "winston": "^3.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["suínos", "ração", "gestão", "agronegócio", "dashboard", "sqlite"],
+  "author": "Oliveiras",
+  "license": "MIT"
+}
