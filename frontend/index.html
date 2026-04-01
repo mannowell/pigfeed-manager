@@ -4,31 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PigFeed Manager ERP — Granja Inteligente</title>
+    <meta name="description" content="Sistema inteligente de gestão de ração para suínos com monitoramento de silos e alertas automáticos.">
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    
+    <!-- Custom Style -->
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <nav class="navbar">
+    <nav class="navbar" role="navigation">
         <div class="nav-container">
             <a class="nav-brand" href="#" onclick="navegar('dashboard')">
                 <i class="fas fa-piggy-bank"></i>
                 <span>PigFeed ERP</span>
             </a>
             <div class="nav-menus">
-                <button onclick="navegar('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</button>
-                <button onclick="navegar('silos')"><i class="fas fa-warehouse"></i> Silos</button>
-                <button onclick="navegar('pavilhoes')"><i class="fas fa-paw"></i> Animais</button>
-                <button onclick="navegar('estoque')"><i class="fas fa-box"></i> Estoque</button>
-                <button onclick="navegar('alertas')"><i class="fas fa-bell"></i> Alertas</button>
+                <button id="btn-nav-dashboard" onclick="navegar('dashboard')"><i class="fas fa-chart-pie"></i> Dashboard</button>
+                <button id="btn-nav-silos" onclick="navegar('silos')"><i class="fas fa-warehouse"></i> Silos</button>
+                <button id="btn-nav-pavilhoes" onclick="navegar('pavilhoes')"><i class="fas fa-piggy-bank"></i> Animais</button>
+                <button id="btn-nav-estoque" onclick="navegar('estoque')"><i class="fas fa-box"></i> Estoque</button>
+                <button id="btn-nav-alertas" onclick="navegar('alertas')"><i class="fas fa-bell"></i> Alertas</button>
             </div>
             <div class="nav-right">
-                <span class="status-badge" id="status-badge">
+                <div class="status-badge" id="status-badge">
                     <span class="status-dot"></span>
                     <span id="status-text">Conectando...</span>
-                </span>
-                <span class="nav-clock" id="clock"></span>
+                </div>
+                <div class="nav-clock" id="clock"></div>
             </div>
         </div>
     </nav>
@@ -36,207 +42,224 @@
     <main class="main-container">
         
         <!-- PÁGINA: DASHBOARD -->
-        <div id="page-dashboard" class="page active">
+        <section id="page-dashboard" class="page">
             <header class="page-header">
                 <div>
                     <h1><i class="fas fa-tachometer-alt"></i> Visão Geral da Granja</h1>
-                    <p class="page-subtitle">Pressione nos cartões para editar detalhes em profundidade</p>
+                    <p class="page-subtitle">Monitoramento em tempo real dos silos e lotes de suínos</p>
                 </div>
             </header>
 
-            <section class="stats-grid">
-                <div class="stat-card clickable" onclick="navegar('silos')">
+            <div class="stats-grid">
+                <article class="stat-card clickable" onclick="navegar('silos')">
                     <div class="stat-icon blue"><i class="fas fa-warehouse"></i></div>
                     <div class="stat-info">
-                        <div class="stat-value" id="dash-silos">-</div>
-                        <div class="stat-label">Silos Ativos</div>
+                        <span class="stat-value" id="dash-silos">-</span>
+                        <span class="stat-label">Silos Ativos</span>
                     </div>
-                </div>
-                <div class="stat-card clickable" onclick="navegar('pavilhoes')">
-                    <div class="stat-info-right"><i class="fas fa-edit"></i> Editar</div>
-                    <div class="stat-icon purple"><i class="fas fa-pig"></i></div>
+                </article>
+                <article class="stat-card clickable" onclick="navegar('pavilhoes')">
+                    <div class="stat-icon purple"><i class="fas fa-piggy-bank"></i></div>
                     <div class="stat-info">
-                        <div class="stat-value" id="dash-animais">-</div>
-                        <div class="stat-label">Total de Animais</div>
+                        <span class="stat-value" id="dash-animais">-</span>
+                        <span class="stat-label">Total de Animais</span>
                     </div>
-                </div>
-                <div class="stat-card clickable" onclick="navegar('estoque')">
-                    <div class="stat-info-right"><i class="fas fa-edit"></i> Editar</div>
+                </article>
+                <article class="stat-card clickable" onclick="navegar('estoque')">
                     <div class="stat-icon green"><i class="fas fa-weight-hanging"></i></div>
                     <div class="stat-info">
-                        <div class="stat-value" id="dash-racao">-</div>
-                        <div class="stat-label">Ração (Ton)</div>
+                        <span class="stat-value" id="dash-racao">-</span>
+                        <span class="stat-label">Ração (Ton)</span>
                     </div>
-                </div>
-                <div class="stat-card clickable" onclick="navegar('alertas')">
-                    <div class="stat-info-right"><i class="fas fa-cog"></i> Alertas</div>
+                </article>
+                <article class="stat-card clickable" onclick="navegar('alertas')">
                     <div class="stat-icon red"><i class="fas fa-exclamation-triangle"></i></div>
                     <div class="stat-info">
-                        <div class="stat-value" id="dash-alertas">-</div>
-                        <div class="stat-label">Alertas Críticos</div>
+                        <span class="stat-value" id="dash-alertas">-</span>
+                        <span class="stat-label">Alertas Críticos</span>
                     </div>
-                </div>
-            </section>
+                </article>
+            </div>
 
-            <section class="actions-bar">
+            <div class="section-actions" style="margin-bottom: 2rem; display: flex; gap: 1rem;">
                 <button class="action-btn success" onclick="simularDia()">
-                    <i class="fas fa-calendar-day"></i><span>Avançar Um Dia (Simular Lotes)</span>
+                    <i class="fas fa-calendar-plus"></i><span>Simular 24h de Consumo</span>
                 </button>
                 <button class="action-btn danger outline" onclick="reverterSimulacao()">
-                    <i class="fas fa-undo"></i><span>Desfazer Simulação</span>
+                    <i class="fas fa-undo"></i><span>Reverter Simulação</span>
                 </button>
-            </section>
+            </div>
 
-            <section class="section">
-                <div class="section-header">
-                    <h2><i class="fas fa-warehouse"></i> Resumo de Silos Prioritários</h2>
-                </div>
+            <section class="content-section">
+                <header class="section-header" style="margin-bottom: 1.5rem;">
+                    <h2><i class="fas fa-fire"></i> Silos Prioritários</h2>
+                </header>
                 <div class="silos-grid" id="dashboard-silos-grid"></div>
             </section>
-        </div>
+        </section>
 
-        <!-- PÁGINA: GESTÃO DE PAVILHÕES E ANIMAIS -->
-        <div id="page-pavilhoes" class="page">
+        <!-- PÁGINA: GESTÃO DE PAVILHÕES -->
+        <section id="page-pavilhoes" class="page">
             <header class="page-header">
-                <h1><i class="fas fa-paw"></i> Controle Sanitário e Plantel</h1>
-                <p class="page-subtitle">Gira óbitos, envios à enfermaria e registos de saúde (ex: diarreias, abate, vacinas)</p>
+                <h1><i class="fas fa-paw"></i> Controle Sanitário e Lotes</h1>
+                <p class="page-subtitle">Gerencie óbitos, enfermaria e registros clínicos de cada pavilhão</p>
             </header>
-            <div id="pavilhoes-list">
-                <!-- Javascript will inject table and buttons here -->
+            <div class="data-table-container">
+                <div id="pavilhoes-list">
+                    <!-- Javascript -->
+                </div>
             </div>
-        </div>
+        </section>
 
-        <!-- PÁGINA: ESTOQUE E AJUSTES DE RAÇÃO -->
-        <div id="page-estoque" class="page">
+        <!-- PÁGINA: ESTOQUE -->
+        <section id="page-estoque" class="page">
             <header class="page-header">
-                <h1><i class="fas fa-box"></i> Estoque e Perdas de Ração</h1>
-                <p class="page-subtitle">Ajuste perdas manuais (ex: tubulação rompida), registe recargas e altere tipos (Crescimento, Finalização, etc.)</p>
+                <h1><i class="fas fa-box"></i> Gestão de Estoque</h1>
+                <p class="page-subtitle">Registre recargas de silos e ajustes manuais de perdas</p>
             </header>
-            <div id="estoque-list">
-                <!-- Javascript -->
+            <div class="data-table-container">
+                <div id="estoque-list">
+                    <!-- Javascript -->
+                </div>
             </div>
-        </div>
+        </section>
 
-        <!-- PÁGINA: SILOS E HISTÓRICO GERAL -->
-        <div id="page-silos" class="page">
+        <!-- PÁGINA: SILOS FULL -->
+        <section id="page-silos" class="page">
             <header class="page-header">
-                <h1><i class="fas fa-warehouse"></i> Instalações e Silos</h1>
+                <h1><i class="fas fa-warehouse"></i> Inventário de Silos</h1>
+                <p class="page-subtitle">Visão completa da capacidade e ocupação das instalações</p>
             </header>
             <div id="silos-full-list" class="silos-grid">
                <!-- Javascript -->
             </div>
-        </div>
+        </section>
 
-        <!-- PÁGINA: ALERTAS VIA WHATSAPP (CALLMEBOT) -->
-        <div id="page-alertas" class="page">
+        <!-- PÁGINA: ALERTAS -->
+        <section id="page-alertas" class="page">
             <header class="page-header">
-                <h1><i class="fab fa-whatsapp"></i> Notificações Centralizadas (CallMeBot)</h1>
-                <p class="page-subtitle">Os alertas como "Silos vazios", "Diarreias", ou "Avarias" serão encaminhados para estes WhatsApps. (Nota: Precisa solicitar API Key no callmebot.com)</p>
+                <h1><i class="fab fa-whatsapp"></i> Configurações de Notificação</h1>
+                <p class="page-subtitle">Gerencie os destinatários para alertas críticos via CallMeBot</p>
             </header>
-            <div class="dashboard-row">
-                <div class="panel">
-                    <div class="panel-header"><h3><i class="fas fa-plus"></i> Novo WhatsApp</h3></div>
-                    <div class="panel-body webhook-form" style="flex-direction:column;">
-                        <input type="text" id="novo-alerta-destino" class="webhook-input" placeholder="Telefone (+3519...)">
-                        <input type="text" id="novo-alerta-apikey" class="webhook-input" placeholder="Callmebot API Key (6-8 digitos)">
-                        <input type="text" id="novo-alerta-nome" class="webhook-input" placeholder="Nome do Funcionário">
-                        <button class="action-btn success" onclick="adicionarContactoAlerta()"><i class="fas fa-save"></i> Gravar WhatsApp</button>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem;">
+                <article class="stat-card" style="flex-direction: column; align-items: stretch; gap: 1.5rem;">
+                    <div class="stat-label" style="font-size: 1.1rem; color: var(--text-main);"><i class="fas fa-plus"></i> Novo Contato</div>
+                    <div class="form-group">
+                        <label class="form-label">Telefone (DDI + DDD + Número)</label>
+                        <input type="text" id="novo-alerta-destino" class="form-input" placeholder="+55119...">
                     </div>
-                </div>
-                <div class="panel">
-                    <div class="panel-header">
-                        <h3><i class="fas fa-hammer"></i> Reportar Avaria Urgente</h3>
+                    <div class="form-group">
+                        <label class="form-label">CallMeBot API Key</label>
+                        <input type="text" id="novo-alerta-apikey" class="form-input" placeholder="Chave de 6-8 dígitos">
                     </div>
-                    <div class="panel-body webhook-form" style="display:flex; flex-wrap:wrap; gap:10px;">
-                        <button class="action-btn danger outline" style="flex:1" onclick="abrirAvaria('silo', 'Silos Principais')"><i class="fas fa-warehouse"></i> Silo Avariado</button>
-                        <button class="action-btn info outline" style="flex:1" onclick="abrirAvaria('canalizacao', 'Pavilhões 1 a 7')"><i class="fas fa-water"></i> Canalização</button>
-                        <button class="action-btn amber outline" style="flex:1" onclick="abrirAvaria('estrutura', 'Pavilhões 1 a 7')"><i class="fas fa-building"></i> Estrutura</button>
+                    <div class="form-group">
+                        <label class="form-label">Nome do Responsável</label>
+                        <input type="text" id="novo-alerta-nome" class="form-input" placeholder="Ex: Veterinário Marcos">
                     </div>
-                    <div class="panel-header" style="margin-top:20px;"><h3><i class="fas fa-users"></i> Recetores Atuais</h3></div>
-                    <div class="panel-body" id="alertas-contacts-list"></div>
-                </div>
+                    <button class="action-btn success" onclick="adicionarContactoAlerta()"><i class="fas fa-save"></i> Salvar Contato</button>
+                </article>
+
+                <article class="stat-card" style="flex-direction: column; align-items: stretch; gap: 1.5rem;">
+                    <div class="stat-label" style="font-size: 1.1rem; color: var(--text-main);"><i class="fas fa-bell"></i> Reportar Avaria</div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                        <button class="action-btn danger outline" onclick="abrirAvaria('silo', 'Silos Principais')"><i class="fas fa-tools"></i> Falha no Silo</button>
+                        <button class="action-btn info outline" onclick="abrirAvaria('canalizacao', 'Rede de Água')"><i class="fas fa-droplet"></i> Vazamento</button>
+                        <button class="action-btn amber outline" onclick="abrirAvaria('estrutura', 'Instalações')"><i class="fas fa-hardware"></i> Estrutura</button>
+                    </div>
+                    <hr style="border: none; border-top: 1px solid var(--border);">
+                    <div class="stat-label"><i class="fas fa-users"></i> Receptores Ativos</div>
+                    <div id="alertas-contacts-list" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
+                </article>
             </div>
-        </div>
+        </section>
 
     </main>
 
-    <!-- Modal Eventos Sanitários (Animais) -->
+    <!-- MODAL: EVENTO ANIMAL -->
     <div class="modal-overlay" id="modal-animal-evento">
         <div class="modal-box">
-            <div class="modal-header">
-                <h3 id="modal-animal-title"><i class="fas fa-user-md"></i> Registar Evento Animal</h3>
+            <header class="modal-header">
+                <h3 id="modal-animal-title">Registar Evento</h3>
                 <button class="modal-close" onclick="fecharModais()">&times;</button>
-            </div>
-            <div class="modal-body">
-                <label>Pavilhão ou Anexo Atingido:</label>
-                <select id="animal-local" class="webhook-input" style="width:100%; margin-bottom:1rem;">
+            </header>
+            <div class="form-group">
+                <label class="form-label">Local Afetado</label>
+                <select id="animal-local" class="form-input">
                     <option value="principal">Tenda/Pavilhão Principal</option>
                     <option value="anexo">Anexo</option>
                 </select>
-
-                <label>Tipo de Evento:</label>
-                <select id="animal-tipo-evento" class="webhook-input" style="width:100%; margin-bottom:1rem;">
-                    <option value="morte">Óbito Natural</option>
-                    <option value="abatido">Abatido Definitivamente</option>
-                    <option value="enfermaria_entrada">Enviado Específico para Enfermaria (Tratamento)</option>
-                    <option value="enfermaria_saida">Volta da Enfermaria ao Pavilhão</option>
-                    <option value="quarentena_entrada">Isolado em Quarentena</option>
-                    <option value="quarentena_saida">Alta da Quarentena</option>
-                    <option value="doenca_diarreia">Registo Clínico: Surto de Diarreia (Sem deslocar)</option>
-                    <option value="doenca_hemorragia">Registo Clínico: Hemorragia (Sem deslocar)</option>
-                    <option value="vacinado">Registo Médico: Despacho de Vacinação</option>
-                </select>
-
-                <div id="animal-qtd-container">
-                    <label>Quantidade de Animais Afetados:</label>
-                    <input type="number" id="animal-qtd" class="webhook-input" style="width:100%; margin-bottom:1rem;" placeholder="Ex: 5" min="1">
-                </div>
-
-                <label>Notas Secundárias (Escreva "medicamento" se precisar que o sistema avise p/ comprar algo):</label>
-                <input type="text" id="animal-notas" class="webhook-input" style="width:100%; margin-bottom:1rem;" placeholder="Ex: necessidade do medicamento Penicilina">
-                
-                <input type="hidden" id="animal-pav-id">
-                <button class="action-btn danger" onclick="salvarEventoAnimal()" style="width:100%;justify-content:center;">Registar na Base de Dados</button>
             </div>
+            <div class="form-group">
+                <label class="form-label">Tipo de Evento Sanitário</label>
+                <select id="animal-tipo-evento" class="form-input">
+                    <optgroup label="Movimentação/Baixa">
+                        <option value="morte">Óbito (Natural)</option>
+                        <option value="abatido">Abate Emergencial</option>
+                        <option value="enfermaria_entrada">Indo para Enfermaria</option>
+                        <option value="enfermaria_saida">Retorno ao Lote</option>
+                    </optgroup>
+                    <optgroup label="Clínico/Médico">
+                        <option value="doenca_diarreia">Surto de Diarreia</option>
+                        <option value="doenca_hemorragia">Hemorragia Detectada</option>
+                        <option value="vacinado">Vacinação em Massa</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Quantidade de Suínos</label>
+                <input type="number" id="animal-qtd" class="form-input" placeholder="Ex: 1" min="1" value="1">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Observações (Escreva "medicamento" para alerta automático)</label>
+                <input type="text" id="animal-notas" class="form-input" placeholder="Ex: Solicitar Penicilina">
+            </div>
+            <input type="hidden" id="animal-pav-id">
+            <button class="action-btn success" onclick="salvarEventoAnimal()" style="width: 100%; justify-content: center;">Salvar Registro</button>
         </div>
     </div>
 
-    <!-- Modal Ajustes Estoque (Tubos rompidos, Alteração manual) -->
+    <!-- MODAL: AJUSTE ESTOQUE -->
     <div class="modal-overlay" id="modal-estoque-ajuste">
         <div class="modal-box">
-            <div class="modal-header">
-                <h3 id="modal-estoque-title"><i class="fas fa-boxes"></i> Ajuste Analítico de Ração</h3>
+            <header class="modal-header">
+                <h3 id="modal-estoque-title">Ajuste de Ração</h3>
                 <button class="modal-close" onclick="fecharModais()">&times;</button>
-            </div>
-            <div class="modal-body">
-                <label>Selecione a Ação Rápida a Fazer:</label>
-                <select id="estoque-tipo" class="webhook-input" style="width:100%; margin-bottom:1rem; font-weight:bold;">
-                    <option value="recarga">📥 FAZER RECARGA (Camião Descarregou Ração)</option>
-                    <option value="perda">⚠️ SUBTRAIR PERDA (Farinha Molhada/Extraviada/Tubo Partido)</option>
+            </header>
+            <div class="form-group">
+                <label class="form-label">Tipo de Ação</label>
+                <select id="estoque-tipo" class="form-input">
+                    <option value="recarga">📥 Recarga (Caminhão/Fábrica)</option>
+                    <option value="perda">⚠️ Ajuste de Perda (Vazamento/Umidade)</option>
+                    <option value="consumo">📝 Consumo Extraordinário</option>
                 </select>
-
-                <label>Quantidade de Ração (em Quilos):</label>
-                <input type="number" id="estoque-kg" class="webhook-input" style="width:100%; margin-bottom:1rem;" placeholder="Ex: 300">
-
-                <label>Mudar Tipo de Farinha Neste Silo? (Deixe em branco p/ manter atual)</label>
-                <select id="estoque-fase" class="webhook-input" style="width:100%; margin-bottom:1rem;">
-                    <option value="">-- Manter Como Está --</option>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Quantidade (Kg)</label>
+                <input type="number" id="estoque-kg" class="form-input" placeholder="Ex: 500">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Tipo de Ração (Opcional)</label>
+                <select id="estoque-fase" class="form-input">
+                    <option value="">Manter Atual</option>
                     <option value="Inicial">Inicial</option>
                     <option value="Crescimento">Crescimento</option>
                     <option value="Engorda">Engorda</option>
                     <option value="Finalização">Finalização</option>
-                    <option value="Medicada">Medicada</option>
                 </select>
-
-                <label>Escreva o Motivo da Alteração:</label>
-                <input type="text" id="estoque-motivo" class="webhook-input" style="width:100%; margin-bottom:1rem;" placeholder="Ex: Ventania rompeu topo do silo 4 e molhou 300kg.">
-                
-                <input type="hidden" id="estoque-silo-id">
-                <button class="action-btn primary" onclick="salvarAjusteEstoque()" style="width:100%;justify-content:center;">Confirmar Operação no ERP</button>
             </div>
+            <div class="form-group">
+                <label class="form-label">Motivo do Ajuste</label>
+                <input type="text" id="estoque-motivo" class="form-input" placeholder="Ex: Limpeza de silo">
+            </div>
+            <input type="hidden" id="estoque-silo-id">
+            <button class="action-btn primary" onclick="salvarAjusteEstoque()" style="width: 100%; justify-content: center;">Confirmar Ajuste</button>
         </div>
     </div>
 
+    <!-- Chart.js para o futuro se necessário -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <!-- Script Principal -->
     <script src="js/app.js"></script>
 </body>
 </html>

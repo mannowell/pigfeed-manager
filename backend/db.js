@@ -1,4 +1,4 @@
-const initSqlJs = require('sql.js');
+const Database = require('better-sqlite3');
 const path = require('path');
 const fs = require('fs');
 
@@ -13,16 +13,14 @@ const BACKUP_PATH = path.join(DATA_DIR, 'pigfeed.db.backup');
 let db = null;
 
 async function initDatabase() {
-  const SQL = await initSqlJs();
+  // better-sqlite3 é síncrono na abertura, mas mantemos o async por compatibilidade com o servidor
+  db = new Database(DB_PATH, { verbose: null });
+  
+  // Otimizações de performance silo
+  db.pragma('journal_mode = WAL');
+  db.pragma('synchronous = NORMAL');
 
-  if (fs.existsSync(DB_PATH)) {
-    const buffer = fs.readFileSync(DB_PATH);
-    db = new SQL.Database(buffer);
-  } else {
-    db = new SQL.Database();
-  }
-
-  db.run(`
+  db.exec(`
     CREATE TABLE IF NOT EXISTS silos (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       numero INTEGER NOT NULL UNIQUE,
@@ -75,65 +73,55 @@ async function initDatabase() {
 
     CREATE TABLE IF NOT EXISTS alertas_config (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-      tipo TEXT NOT NULL, -- 'whatsapp'
-      destino TEXT NOT NULL, -- telefone
-      apikey TEXT, -- callmebot apikey
+      tipo TEXT NOT NULL, 
+      destino TEXT NOT NULL, 
+      apikey TEXT, 
       nome_responsavel TEXT,
       ativo INTEGER DEFAULT 1
     );
   `);
 
-  saveDatabase();
   return db;
 }
 
-function saveDatabase() {
-  if (!db) return;
-  const data = db.export();
-  fs.writeFileSync(DB_PATH, Buffer.from(data));
-}
-
-function createBackup() {
-  if (fs.existsSync(DB_PATH)) {
-    fs.copyFileSync(DB_PATH, BACKUP_PATH);
-    return true;
+async function createBackup() {
+  if (db) {
+    try {
+      await db.backup(BACKUP_PATH);
+      return true;
+    } catch (err) {
+      console.error('Erro ao criar backup:', err);
+      return false;
+    }
   }
   return false;
 }
 
 function restoreBackup() {
   if (fs.existsSync(BACKUP_PATH)) {
+    if (db) db.close();
     fs.copyFileSync(BACKUP_PATH, DB_PATH);
-    const buffer = fs.readFileSync(DB_PATH);
+    db = new Database(DB_PATH);
     return true;
   }
   return false;
 }
 
-function getDb() {
-  if (!db) throw new Error('DB off.');
-  return db;
-}
-
 function queryAll(sql, params = []) {
-  const stmt = db.prepare(sql);
-  if (params.length > 0) stmt.bind(params);
-  const results = [];
-  while (stmt.step()) results.push(stmt.getAsObject());
-  stmt.free();
-  return results;
+  if (!db) throw new Error('Database not initialized');
+  return db.prepare(sql).all(params);
 }
 
 function queryOne(sql, params = []) {
-  const results = queryAll(sql, params);
-  return results.length > 0 ? results[0] : null;
+  if (!db) throw new Error('Database not initialized');
+  return db.prepare(sql).get(params);
 }
 
 function execute(sql, params = []) {
-  db.run(sql, params);
-  saveDatabase();
+  if (!db) throw new Error('Database not initialized');
+  return db.prepare(sql).run(params);
 }
 
 module.exports = {
-  initDatabase, saveDatabase, getDb, queryAll, queryOne, execute, createBackup, restoreBackup, DB_PATH
+  initDatabase, queryAll, queryOne, execute, createBackup, restoreBackup, DB_PATH
 };

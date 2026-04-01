@@ -1,151 +1,84 @@
-# 🐷 PigFeed Manager
+# 🐷 PigFeed Manager ERP
 
 **Sistema inteligente de gestão de ração para suínos — 7 silos, previsão de consumo e alertas automáticos.**
 
-Desenvolvido para granjas com múltiplos silos e milhares de animais, o PigFeed Manager calcula o consumo diário por fase de crescimento, prevê a necessidade de reabastecimento e gera alertas em tempo real através de um dashboard interactivo.
+Desenvolvido para granjas com múltiplos silos e milhares de animais, o PigFeed Manager calcula o consumo diário por fase de crescimento, prevê a necessidade de reabastecimento e gera alertas em tempo real através de um dashboard interativo premium.
 
 ---
 
-## 🚀 Funcionalidades
+## 🚀 Funcionalidades Principais
 
-- **Dashboard em tempo real** — Monitoramento de 7 silos com actualização automática (30s)
-- **Cálculo inteligente de consumo** — Por fase de crescimento e temperatura ambiente
-- **Previsão de mortalidade** — Estimativa diária por fase dos animais
-- **Alertas multi-nível** — Crítico, Urgente, Alerta, Atenção e Normal
-- **Simulação temporal** — Projecção de consumo e estado dos silos dia a dia
-- **Histórico persistente** — Todas as operações registadas em SQLite
-- **Integração via Webhook** — Endpoint pronto para n8n, Zapier, ou serviços customizados
-- **Logs estruturados** — Winston com rotação automática de ficheiros
-- **Verificação agendada** — Cron job horário para alertas de silos críticos
+- **Dashboard Real-time** — Monitoramento de 7 silos com atualização automática e visualização de saúde do plantel.
+- **Cálculo de Consumo Inteligente** — Baseado na fase de crescimento (Leitão, Maduro, Jovem, Adulto, Abate).
+- **Previsão de Mortalidade** — Estimativa diária automática para gestão de riscos.
+- **Alertas Premium** — Integração com CallMeBot (WhatsApp) para silos em nível crítico ou surtos de saúde.
+- **Simulação Temporal** — Projeção de consumo e estado dos silos com ferramenta de reversão (Backup instantâneo).
+- **Interface Glassmorphism** — Design moderno, dark mode premium e micro-animações.
+- **Persistência Robusta** — SQLite nativo (Better-SQLite3) com modo WAL para alta performance.
 
-## 🛠️ Tecnologias
+## 🛠️ Tecnologias Utilizadas
 
 | Componente | Tecnologia |
 |-----------|-----------|
-| Backend | Node.js, Express |
-| Base de Dados | SQLite (better-sqlite3) |
-| Frontend | HTML5, CSS3 (Dark Mode), JavaScript |
-| Gráficos | Chart.js |
-| Logs | Winston |
-| Agendamento | node-cron |
-| Integração | Webhooks REST |
+| **Backend** | Node.js, Express |
+| **Banco de Dados** | SQLite (better-sqlite3) |
+| **Frontend** | HTML5, CSS3 (Glassmorphism), JavaScript Vanilla |
+| **Logs** | Winston |
+| **Agendamento** | node-cron |
+| **Integração** | CallMeBot (WhatsApp API) |
 
 ## 📦 Instalação e Execução
 
 ### Pré-requisitos
-
 - [Node.js](https://nodejs.org/) v18 ou superior
 
-### Passos
+### Passos para Inicialização
 
-```bash
-# 1. Clonar o repositório
-git clone https://github.com/seu-usuario/pigfeed-manager.git
-cd pigfeed-manager
+1. **Clonar o repositório**
+   ```bash
+   git clone https://github.com/seu-usuario/pigfeed-manager.git
+   cd pigfeed-manager
+   ```
 
-# 2. Instalar dependências do backend
-cd backend
-npm install
+2. **Instalar dependências**
+   ```bash
+   cd backend
+   npm install
+   ```
 
-# 3. Inicializar a base de dados com dados dos silos
-npm run seed
+3. **Inicializar banco de dados (Dados iniciais)**
+   ```bash
+   npm run seed:force
+   ```
 
-# 4. Iniciar o servidor
-npm start
-```
+4. **Iniciar o servidor**
+   ```bash
+   npm start
+   ```
 
-Abra o browser em **http://localhost:3000** — o dashboard será apresentado automaticamente.
+Acesse **http://localhost:3000** no seu navegador para ver o dashboard.
 
-### Reinicializar dados
+---
 
-```bash
-npm run seed:force   # Apaga tudo e recria os dados iniciais
-```
-
-## 🧮 Algoritmos
-
-### Consumo Diário por Animal
-
-| Fase | Consumo (kg/animal/dia) |
-|------|------------------------|
-| Inicial | 1.0 |
-| Crescimento 1 | 1.5 |
-| Crescimento 2 | 1.8 |
-| Finalização | 2.0 |
-
-**Fator temperatura:** `< 15°C → ×0.9` · `15–25°C → ×1.0` · `> 25°C → ×1.1`
-
-### Mortalidade Estimada
-
-| Fase | Taxa diária |
-|------|------------|
-| Inicial | 0.30% |
-| Crescimento 1 | 0.20% |
-| Crescimento 2 | 0.10% |
-| Finalização | 0.05% |
-
-### Níveis de Alerta
-
-| Nível | Condição |
-|-------|---------|
-| 🔴 CRÍTICO | ≤ 1 dia restante |
-| 🟠 URGENTE | ≤ 2 dias |
-| 🟡 ALERTA | ≤ 3 dias |
-| 🟢 ATENÇÃO | ≤ 5 dias |
-| 🔵 NORMAL | > 5 dias |
-
-## 📡 API — Endpoints
-
-| Método | Rota | Descrição |
-|--------|------|-----------|
-| `GET` | `/api/dashboard` | Dashboard completo com todos os silos |
-| `GET` | `/api/silos/:id` | Detalhes de um silo específico |
-| `GET` | `/api/lotes` | Listar todos os lotes de animais |
-| `GET` | `/api/historico` | Histórico de operações |
-| `GET` | `/api/status` | Estado do sistema |
-| `GET` | `/api/health` | Health check |
-| `POST` | `/api/consumo` | Registar consumo de ração |
-| `POST` | `/api/recarga` | Registar recarga de silo |
-| `POST` | `/api/simular-dia` | Simular passagem de 1 dia |
-| `POST` | `/api/recalcular-alertas` | Recalcular todos os alertas |
-| `POST` | `/api/webhook/teste` | Testar integração webhook |
-
-### Exemplos
-
-```bash
-# Registar recarga
-curl -X POST http://localhost:3000/api/recarga \
-  -H "Content-Type: application/json" \
-  -d '{"silo_id": 1, "quantidade_kg": 2000, "tipo_racao": "inicial"}'
-
-# Registar consumo
-curl -X POST http://localhost:3000/api/consumo \
-  -H "Content-Type: application/json" \
-  -d '{"silo_id": 2, "quantidade_kg": 500, "mortes": 2, "temperatura": 28}'
-```
-
-## 📂 Estrutura do Projecto
+## 📂 Estrutura do Projeto
 
 ```
-app_valpor/
+pigfeed-manager/
 ├── backend/
-│   ├── server.js          # Servidor Express + rotas da API
-│   ├── db.js              # Módulo SQLite (better-sqlite3)
-│   ├── package.json
-│   ├── .env               # Variáveis de ambiente
-│   ├── data/              # Base de dados SQLite (auto-gerado)
+│   ├── server.js          # Servidor Express, Rotas e Lógica de Negócio
+│   ├── db.js              # Camada de Persistência (Better-SQLite3)
+│   ├── package.json       # Dependências e Scripts
+│   ├── data/              # Banco de dados e Logs
 │   └── scripts/
-│       └── seed.js        # Script de inicialização da BD
+│       └── seed.js        # Script de população inicial do banco
 ├── frontend/
-│   ├── index.html         # Dashboard HTML
+│   ├── index.html         # Dashboard Principal (SPA)
 │   ├── css/
-│   │   └── styles.css     # Dark mode premium CSS
+│   │   └── styles.css     # Design System Premium Glassmorphism
 │   └── js/
-│       └── app.js         # Lógica do dashboard
-├── .gitignore
+│       └── app.js         # Lógica do Cliente e Gestão de Estado
 └── README.md
 ```
 
 ## 📄 Licença
-
-MIT
+Este projeto está sob a licença MIT.

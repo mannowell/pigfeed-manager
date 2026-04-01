@@ -20,7 +20,10 @@ async function seed() {
   }
 
   const agora = new Date().toISOString();
-  const diasAtras = (d) => new Date(Date.now() - d * 86400000).toISOString().split('T')[0];
+  const diasAtras = (d) => {
+    const date = new Date(Date.now() - d * 86400000);
+    return date.toISOString().split('T')[0];
+  };
 
   // Silos (1 a 7)
   const silosData = [
@@ -34,7 +37,7 @@ async function seed() {
   ];
 
   silosData.forEach(s => {
-    execute('INSERT INTO silos (id,numero,capacidade_ton,capacidade_kg,racao_atual_kg,tipo_racao,localizacao) VALUES (?,?,?,?,?,?,?)', s);
+    execute('INSERT INTO silos (id, numero, capacidade_ton, capacidade_kg, racao_atual_kg, tipo_racao, localizacao) VALUES (?,?,?,?,?,?,?)', s);
   });
 
   // Pavilhões (1 a 7 ligados aos silos). Pavilhões 3 e 6 têm anexo.
@@ -50,14 +53,17 @@ async function seed() {
   ];
 
   pavilhoesData.forEach(p => {
-    execute('INSERT INTO pavilhoes (id,silo_id,numero,nome,tem_anexo,quantidade_principal,quantidade_anexo,fase_crescimento,data_entrada) VALUES (?,?,?,?,?,?,?,?,?)', p);
+    execute('INSERT INTO pavilhoes (id, silo_id, numero, nome, tem_anexo, quantidade_principal, quantidade_anexo, fase_crescimento, data_entrada) VALUES (?,?,?,?,?,?,?,?,?)', p);
   });
 
-  // Contactos de Alerta de Exemplo
-  execute("INSERT INTO alertas_config (tipo, destino, nome_responsavel) VALUES ('whatsapp', '+351912345678', 'Gerente João')");
-  execute("INSERT INTO alertas_config (tipo, destino, nome_responsavel) VALUES ('email', 'gerencia@granja-valpor.pt', 'Diretoria')");
+  // Contatos de Alerta de Exemplo
+  execute("INSERT INTO alertas_config (tipo, destino, nome_responsavel) VALUES ('whatsapp', '+5511988887777', 'Gerente João')");
+  execute("INSERT INTO alertas_config (tipo, destino, nome_responsavel) VALUES ('email', 'gerencia@granja-suinos.com.br', 'Diretoria')");
 
   console.log('✅ Base de dados perfeitamente recriada com Silos e Pavilhões (incluindo anexos).');
 }
 
-seed().catch(err => { console.error('❌ Erro:', err.message); process.exit(1); });
+seed().catch(err => { 
+  console.error('❌ Erro ao semear banco de dados:', err.message); 
+  process.exit(1); 
+});
