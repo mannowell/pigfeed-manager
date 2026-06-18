@@ -1,5 +1,12 @@
 # 🐷 PigFeed Manager ERP
 
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Version](https://img.shields.io/badge/version-2.0.0-green.svg)
+![Node.js](https://img.shields.io/badge/node.js-%3E%3D18-339933?logo=nodedotjs)
+![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express)
+![SQLite](https://img.shields.io/badge/SQLite-Better--SQLite3-003B57?logo=sqlite)
+![Frontend](https://img.shields.io/badge/Frontend-HTML5%20%2B%20CSS3%20%20JS-E34F26?logo=html5)
+
 **Sistema inteligente de gestão de ração para suínos — 7 silos, previsão de consumo e alertas automáticos.**
 
 Desenvolvido para granjas com múltiplos silos e milhares de animais, o PigFeed Manager calcula o consumo diário por fase de crescimento, prevê a necessidade de reabastecimento e gera alertas em tempo real através de um dashboard interativo premium.
@@ -36,7 +43,7 @@ Desenvolvido para granjas com múltiplos silos e milhares de animais, o PigFeed 
 
 1. **Clonar o repositório**
    ```bash
-   git clone https://github.com/seu-usuario/pigfeed-manager.git
+   git clone https://github.com/manowell/pigfeed-manager.git
    cd pigfeed-manager
    ```
 
@@ -80,5 +87,32 @@ pigfeed-manager/
 └── README.md
 ```
 
+---
+
+## 👨‍💻 Autor
+
+**Wellison Oliveira (mannowell)**
+
+[![GitHub](https://img.shields.io/badge/GitHub-mannowell-181717?logo=github)](https://github.com/manowell)
+[![Upwork](https://img.shields.io/badge/Upwork-Wellison%20Oliveira-6FDA44?logo=upwork)](https://www.upwork.com/freelancers/~01a3c7e5e6e0e0e0)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-000000?logo=vercel)](https://mannowell.dev)
+
+---
+
 ## 📄 Licença
-Este projeto está sob a licença MIT.
+
+Este projeto está sob a licença [MIT](./LICENSE).
+
+---
+
+## 🤝 Contribuindo
+
+Contribuições são bem-vindas! Siga os passos abaixo:
+
+1. Faça um **fork** do projeto.
+2. Crie uma **branch** para sua feature (`git checkout -b feature/minha-feature`).
+3. Faça **commit** das suas alterações (`git commit -m 'Adiciona nova feature'`).
+4. Faça **push** para a branch (`git push origin feature/minha-feature`).
+5. Abra um **Pull Request**.
+
+Por favor, siga as boas práticas de código e mantenha a consistência com o estilo existente.
